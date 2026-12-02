@@ -3,5 +3,26 @@
   "language": "ja",
   "maxAgeDays": 90,
   "disabled": false,
-  "comments": []
+  "comments": [
+    {
+      "id": "Ugyv7uEg5kUq4cBtmxR4AaABAg",
+      "author": "@Otyara",
+      "authorImage": "https://yt3.ggpht.com/ytc/AIdro_kKsq6QFWcwVpWWKJxmNBBegBR2z9MoegKJ-lI4-pbXxg=s48-c-k-c0x00ffffff-no-rj",
+      "text": "サムネ詐欺",
+      "likeCount": 0,
+      "publishedAt": "2026-12-02T15:19:30Z",
+      "replyCount": 0,
+      "replies": []
+    },
+    {
+      "id": "UgxNRiuBYiJzEuPVp0d4AaABAg",
+      "author": "@世界の旅-688",
+      "authorImage": "https://yt3.ggpht.com/t5vHk4n5TEd86srdCucR12FIzRRwRddV-qnCusioESnwlzJfGDsT7birPEILXeJt3p77wnuktA=s48-c-k-c0x00ffffff-no-rj",
+      "text": "ここの女性たちはとても美しいです。",
+      "likeCount": 0,
+      "publishedAt": "2026-12-02T01:13:00Z",
+      "replyCount": 0,
+      "replies": []
+    }
+  ]
 }

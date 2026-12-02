@@ -2,6 +2,17 @@
   "videoId": "XvrNed40kN4",
   "language": "fr",
   "maxAgeDays": 90,
-  "disabled": true,
-  "comments": []
+  "disabled": false,
+  "comments": [
+    {
+      "id": "UgwRFKKJEKiCwnlXV9J4AaABAg",
+      "author": "@alexisndaye-v5r7j",
+      "authorImage": "https://yt3.ggpht.com/UzHQi-uIcGtkge4NWuoWPd-okQS6prHE7vETSMR-SDBsmTgp5Z-JARb6x7of7meeZUO1y-v3zBg=s48-c-k-c0x00ffffff-no-rj",
+      "text": "Bonjour",
+      "likeCount": 1,
+      "publishedAt": "2026-12-01T23:33:07Z",
+      "replyCount": 0,
+      "replies": []
+    }
+  ]
 }
