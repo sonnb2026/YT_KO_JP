@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css" />
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<!-- Thư viện xuất Excel (SheetJS) được tải khi bấm "Xuất Excel" - xem loadXLSX() trong app.js -->
 </head>
 <body>
 
@@ -63,6 +63,44 @@
 <div class="market-tabs" id="marketTabs" role="tablist">
   <!-- Các nút tab được tạo tự động từ public/data/tabs.json - không cần sửa file này khi thêm/xoá tab. -->
 </div>
+
+<section class="dash" id="dashboard" aria-label="Dashboard VPH">
+  <div class="dash__top">
+    <div class="dash__scope" id="dashScope">Dashboard VPH</div>
+    <div class="dash__stats" id="dashStats"></div>
+  </div>
+  <div class="dash__grid">
+    <article class="dash-card">
+      <header class="dash-card__head">
+        <h3>VPH theo nhóm kênh</h3>
+        <p id="dashGroupSub"></p>
+      </header>
+      <div class="dash-card__body" id="dashGroupBody"></div>
+    </article>
+    <article class="dash-card">
+      <header class="dash-card__head">
+        <h3>VPH theo thời gian đăng</h3>
+        <p id="dashTimeSub"></p>
+      </header>
+      <div class="dash-card__body" id="dashTimeBody"></div>
+    </article>
+    <article class="dash-card">
+      <header class="dash-card__head dash-card__head--split">
+        <h3>Top 10 kênh VPH cao nhất</h3>
+        <span class="dash-card__note">cuộn để xem thêm</span>
+      </header>
+      <div class="dash-rank" id="dashTopVph"></div>
+    </article>
+    <article class="dash-card">
+      <header class="dash-card__head dash-card__head--split">
+        <h3>Top 10 kênh · view 7 ngày</h3>
+        <button type="button" class="dash-btn" id="dashManualBtn" title="Nhập tay view 7 ngày cho kênh chưa có dữ liệu lịch sử">✎ Nhập tay</button>
+      </header>
+      <div class="dash-rank" id="dashTopView7"></div>
+      <footer class="dash-card__foot" id="dashView7Foot"></footer>
+    </article>
+  </div>
+</section>
 
 <main class="board">
   <div class="controls">
@@ -302,6 +340,7 @@
   </div>
 </div>
 
+<script src="dashboard.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
