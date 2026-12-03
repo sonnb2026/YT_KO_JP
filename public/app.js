@@ -11,6 +11,11 @@ let allChannelIds = [];
 let selectedChannelIds = new Set(); // empty set = all channels selected
 let currentList = "Korea"; // which named channel list (tab) is active (tự đổi theo tabs.json)
 let dataMissing = false; // true khi tab chưa có file dữ liệu (tab/kênh vừa thêm, workflow chưa chạy xong)
+let currentMeta = null; // meta-<tab>.json của tab đang xem (dashboard dùng lastUpdated làm mốc tính view 7 ngày)
+let dataVersion = 0; // tăng mỗi lần nạp dữ liệu tab mới - dashboard dùng để biết khi nào phải tính lại
+// Bộ nhớ đệm theo tab: chuyển qua lại giữa các tab không phải tải lại file JSON hàng trăm KB.
+// (Muốn xem dữ liệu mới sau khi fetch: tải lại trang như trước.)
+const dataCache = new Map(); // listName -> { videos, meta, missing }
 
 const els = {
   tbody: document.getElementById("videoTableBody"),
@@ -600,16 +605,47 @@ function getSortValue(v, field) {
   }
 }
 
+// Mỗi video lưu số sub/ảnh/tên kênh tại lần nó được fetch gần nhất, nên video cũ
+// (ngoài ~50 video mới nhất) có thể mang số sub lỗi thời - cùng 1 kênh ra nhiều
+// số sub khác nhau, làm sai "Nhóm kênh". Lấy thông tin của video MỚI NHẤT mỗi
+// kênh (luôn vừa được fetch) áp cho mọi video của kênh đó.
+function normalizeChannelInfo(videos) {
+  const newest = new Map();
+  for (const v of videos) {
+    const cur = newest.get(v.channelId);
+    if (!cur || new Date(v.publishedAt) > new Date(cur.publishedAt)) newest.set(v.channelId, v);
+  }
+  for (const v of videos) {
+    const n = newest.get(v.channelId);
+    if (n === v) continue;
+    v.subscriberCount = n.subscriberCount;
+    v.channelTitle = n.channelTitle;
+    v.channelThumbnail = n.channelThumbnail;
+    v.channelViewCount = n.channelViewCount;
+    v.channelVideoCount = n.channelVideoCount;
+  }
+}
+
 async function loadData() {
   els.tbody.innerHTML = `<tr><td colspan="${getActiveColumns().length}" class="empty-state"><span class="loading-plane">✈️</span> Đang tải dữ liệu...</td></tr>`;
   try {
-    const [videosRes, metaRes] = await Promise.all([
-      fetch(`data/videos-${currentList}.json`, { cache: "no-store" }),
-      fetch(`data/meta-${currentList}.json`, { cache: "no-store" }),
-    ]);
-    dataMissing = !videosRes.ok;
-    allVideos = videosRes.ok ? await videosRes.json() : [];
-    const meta = metaRes.ok ? await metaRes.json() : null;
+    let cached = dataCache.get(currentList);
+    if (!cached) {
+      const [videosRes, metaRes] = await Promise.all([
+        fetch(`data/videos-${currentList}.json`, { cache: "no-store" }),
+        fetch(`data/meta-${currentList}.json`, { cache: "no-store" }),
+      ]);
+      const videos = videosRes.ok ? await videosRes.json() : [];
+      normalizeChannelInfo(videos);
+      cached = { videos, meta: metaRes.ok ? await metaRes.json() : null, missing: !videosRes.ok };
+      // Tab chưa có dữ liệu (vừa tạo) thì không cache, lần sau còn thử tải lại.
+      if (!cached.missing) dataCache.set(currentList, cached);
+    }
+    dataMissing = cached.missing;
+    allVideos = cached.videos;
+    const meta = cached.meta;
+    currentMeta = meta;
+    dataVersion++;
 
     populateChannelFilter();
     if (meta) {
@@ -927,6 +963,7 @@ async function callManageChannels(payload, busyBtn) {
     });
     const data = await res.json().catch(() => ({}));
     if (res.ok) {
+      dataCache.clear(); // tab có thể vừa đổi tên/xoá/thêm: bỏ bộ nhớ đệm dữ liệu cũ
       setManageStatus("Xong! Dữ liệu sẽ tự cập nhật trong vài phút.", "ok");
       // Dùng danh sách tab vừa trả về từ server (đã là bản mới nhất), KHÔNG đọc lại
       // data/tabs.json - file đó trên trang web chỉ cập nhật sau khi workflow chạy
@@ -1059,6 +1096,7 @@ function applyFilters() {
   sortVideos();
   renderTable();
   renderChannelGroupSummary();
+  if (typeof renderDashboard === "function") renderDashboard();
 }
 
 function sortVideos() {
@@ -1138,11 +1176,23 @@ function renderTableHeader() {
   });
 }
 
+// Render bảng THEO TỪNG ĐỢT: trước đây mỗi lần lọc/sắp xếp/gõ tìm kiếm đều dựng
+// lại toàn bộ hàng trăm dòng (kèm ảnh và listener) -> đơ. Giờ chỉ dựng ROW_CHUNK
+// dòng đầu; kéo xuống gần cuối bảng thì tự dựng thêm đợt kế (IntersectionObserver).
+const ROW_CHUNK = 60;
+let renderedCount = 0;
+let loadMoreObserver = null;
+
+function rowsHtml(list, columns) {
+  return list.map((v) => `<tr>${columns.map((c) => c.renderCell(v)).join("")}</tr>`).join("");
+}
+
 function renderTable() {
   renderTableHeader();
   const columns = getActiveColumns();
 
   if (!filteredVideos.length) {
+    renderedCount = 0;
     const msg = dataMissing
       ? `Tab "${escapeHtml(currentList)}" chưa có dữ liệu. Nếu bạn vừa tạo tab, thêm kênh hoặc đổi tên tab, hệ thống cần vài phút để lấy dữ liệu và cập nhật trang - tải lại trang sau ít phút. Tab chưa có kênh nào thì thêm kênh trong "Quản lý kênh".`
       : allVideos.length
@@ -1152,19 +1202,52 @@ function renderTable() {
     return;
   }
 
-  els.tbody.innerHTML = filteredVideos
-    .map((v) => `<tr>${columns.map((c) => c.renderCell(v)).join("")}</tr>`)
-    .join("");
-
-  els.tbody.querySelectorAll(".comments-btn").forEach((btn) => {
-    btn.addEventListener("click", () => openModal(btn.dataset.videoId));
-  });
-
-  els.tbody.querySelectorAll(".channel-cell").forEach((cell) => {
-    cell.addEventListener("click", () => openChannelModal(cell.dataset.channelId));
-  });
-
+  const first = filteredVideos.slice(0, ROW_CHUNK);
+  renderedCount = first.length;
+  els.tbody.innerHTML = rowsHtml(first, columns);
+  placeLoadMoreSentinel();
 }
+
+function placeLoadMoreSentinel() {
+  const old = document.getElementById("loadMoreRow");
+  if (old) old.remove();
+  if (loadMoreObserver) loadMoreObserver.disconnect();
+  if (renderedCount >= filteredVideos.length) return;
+  const cols = getActiveColumns().length;
+  els.tbody.insertAdjacentHTML(
+    "beforeend",
+    `<tr id="loadMoreRow"><td colspan="${cols}" class="load-more-row"><button type="button" class="load-more-btn" id="loadMoreBtn">Hiện thêm (${fmtNumber(filteredVideos.length - renderedCount)} video nữa)</button></td></tr>`
+  );
+  const row = document.getElementById("loadMoreRow");
+  document.getElementById("loadMoreBtn").addEventListener("click", renderMoreRows);
+  if ("IntersectionObserver" in window) {
+    loadMoreObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) renderMoreRows();
+      },
+      { rootMargin: "700px 0px" }
+    );
+    loadMoreObserver.observe(row);
+  }
+}
+
+function renderMoreRows() {
+  if (renderedCount >= filteredVideos.length) return;
+  const next = filteredVideos.slice(renderedCount, renderedCount + ROW_CHUNK);
+  renderedCount += next.length;
+  const old = document.getElementById("loadMoreRow");
+  if (old) old.remove();
+  els.tbody.insertAdjacentHTML("beforeend", rowsHtml(next, getActiveColumns()));
+  placeLoadMoreSentinel();
+}
+
+// Một listener duy nhất cho cả bảng (thay vì gắn riêng cho từng dòng mỗi lần render).
+els.tbody.addEventListener("click", (e) => {
+  const btn = e.target.closest(".comments-btn");
+  if (btn) return openModal(btn.dataset.videoId);
+  const cell = e.target.closest(".channel-cell");
+  if (cell) openChannelModal(cell.dataset.channelId);
+});
 
 // ---------- Tóm tắt nhóm kênh - vì cột "Nhóm kênh" giờ hiển thị cố định nên thanh
 // này cũng luôn hiện khi có nhiều hơn 1 kênh trong dữ liệu đang lọc (tích chọn
@@ -1337,17 +1420,26 @@ function hideTitleTip() {
   if (titleTipEl) titleTipEl.classList.remove("visible");
 }
 
+// Chỉ dịch khi chuột DỪNG ở tiêu đề ~300ms. Trước đây lướt chuột qua bảng là bắn
+// hàng chục request tới Google Dịch (chậm, dễ bị chặn tạm thời).
+let titleHoverTimer = null;
 els.tbody.addEventListener("mouseover", (e) => {
   const el = e.target.closest(".video-cell__title");
   if (!el || el.contains(e.relatedTarget)) return;
-  showTitleTranslation(el.dataset.titleId, e);
+  clearTimeout(titleHoverTimer);
+  const id = el.dataset.titleId;
+  const ev = { clientX: e.clientX, clientY: e.clientY };
+  titleHoverTimer = setTimeout(() => showTitleTranslation(id, ev), 300);
 });
 els.tbody.addEventListener("mousemove", (e) => {
   if (titleTipFor && e.target.closest(".video-cell__title")) moveTitleTip(e);
 });
 els.tbody.addEventListener("mouseout", (e) => {
   const el = e.target.closest(".video-cell__title");
-  if (el && !el.contains(e.relatedTarget)) hideTitleTip();
+  if (el && !el.contains(e.relatedTarget)) {
+    clearTimeout(titleHoverTimer);
+    hideTitleTip();
+  }
 });
 window.addEventListener("scroll", hideTitleTip, true);
 
@@ -1373,8 +1465,30 @@ const THUMB_EXPORT_COLUMNS = [
   },
 ];
 
-function exportToExcel() {
-  if (typeof XLSX === "undefined") {
+// Thư viện SheetJS (~900KB) chỉ tải khi bấm "Xuất Excel" - trước đây nằm trong <head>
+// nên chặn việc hiển thị trang mỗi lần mở.
+let xlsxPromise = null;
+function loadXLSX() {
+  if (typeof XLSX !== "undefined") return Promise.resolve();
+  if (!xlsxPromise) {
+    xlsxPromise = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
+      s.onload = resolve;
+      s.onerror = () => {
+        xlsxPromise = null;
+        reject(new Error("load xlsx failed"));
+      };
+      document.head.appendChild(s);
+    });
+  }
+  return xlsxPromise;
+}
+
+async function exportToExcel() {
+  try {
+    await loadXLSX();
+  } catch {
     alert("Không tải được thư viện xuất Excel (kiểm tra kết nối mạng rồi thử lại).");
     return;
   }
@@ -1709,7 +1823,11 @@ function closeModal() {
 
 // ---------- Events ----------
 
-els.search.addEventListener("input", applyFilters);
+let searchTimer = null;
+els.search.addEventListener("input", () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(applyFilters, 180);
+});
 
 els.sortField.addEventListener("change", () => {
   // Đổi ô "Sắp xếp" đơn = thoát chế độ sắp xếp kết hợp, giống hành vi khi bấm
