@@ -2,6 +2,17 @@
   "videoId": "WNJHaRkAwv8",
   "language": "fr",
   "maxAgeDays": 90,
-  "disabled": true,
-  "comments": []
+  "disabled": false,
+  "comments": [
+    {
+      "id": "UgxohMXMi-68XJco63h4AaABAg",
+      "author": "@BernardGeorges-f7c3t",
+      "authorImage": "https://yt3.ggpht.com/gr81rj7HaNbhbBTMqAIX6sDnVV66mFWlBekLlE4gTL9ZARnEjbEinoQWBptejEGd6g_mz7E0RXI=s48-c-k-c0x00ffffff-no-rj",
+      "text": "Zéro !",
+      "likeCount": 0,
+      "publishedAt": "2026-12-03T19:14:26Z",
+      "replyCount": 0,
+      "replies": []
+    }
+  ]
 }
