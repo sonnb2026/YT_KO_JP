@@ -496,6 +496,19 @@ const METRIC_COLUMNS = {
     renderCell: (v) => `<td class="col-num">${fmtViewsPerHour(v)}</td>`,
     excelValue: (v) => (isVphExcluded(v) ? LIVE_STATUS_LABELS[v.liveStatus].short : v.viewsPerHour ?? ""),
   },
+  vph3d: {
+    key: "vph3d",
+    label: "VPH 3N",
+    headClass: "col-num",
+    colClass: "cg-num",
+    sortField: "vph3d",
+    headTitle: "View/giờ trung bình 3 ngày gần nhất = (view hiện tại - view cách đây ~3 ngày) / số giờ giữa 2 mốc. Để trống nếu video đăng chưa đủ 3 ngày, đang live/sắp phát, hoặc chưa có mốc so sánh.",
+    renderCell: (v) =>
+      v.vph3d === null || v.vph3d === undefined
+        ? `<td class="col-num">–</td>`
+        : `<td class="col-num"><span title="Tính trên ${escapeAttr(String(v.vph3dHours))} giờ gần nhất">${fmtNumber(v.vph3d)}</span></td>`,
+    excelValue: (v) => v.vph3d ?? "",
+  },
   daysAgo: {
     key: "daysAgo",
     label: "Lịch sử đăng",
@@ -532,26 +545,13 @@ const METRIC_COLUMNS = {
     },
     excelValue: (v) => classifyChannelGroup(v.subscriberCount).label,
   },
-  videoType: {
-    key: "videoType",
-    label: "Loại video",
-    headClass: "col-num",
-    colClass: "cg-num",
-    sortField: "videoType",
-    headTitle: "Phân loại video: Video (video thường) hoặc Live (đang live/sắp phát/đã từng live hoặc công chiếu).",
-    renderCell: (v) => {
-      const t = classifyVideoType(v);
-      return `<td class="col-num"><span class="channel-group-badge channel-group-badge--${t.cls}">${t.label}</span></td>`;
-    },
-    excelValue: (v) => classifyVideoType(v).label,
-  },
 };
 
-const METRIC_ORDER = ["viewsPerHour", "daysAgo", "engagement", "channelGroup", "videoType"];
-// Cả 5 biến (View/giờ, Lịch sử đăng, Tương tác, Nhóm kênh, Loại video) luôn hiện trong bảng.
+const METRIC_ORDER = ["viewsPerHour", "vph3d", "daysAgo", "engagement", "channelGroup"];
+// Cả 5 biến (View/giờ, VPH 3N, Lịch sử đăng, Tương tác, Nhóm kênh) luôn hiện trong bảng.
 // Cột "Ngôn ngữ" (METRIC_COLUMNS.language) không hiện trong bảng và không xuất ra
 // Excel. Ngôn ngữ vẫn hiện trong bảng bình luận của từng video và vẫn dùng để dịch.
-const ALWAYS_VISIBLE_METRICS = ["viewsPerHour", "daysAgo", "engagement", "channelGroup", "videoType"];
+const ALWAYS_VISIBLE_METRICS = ["viewsPerHour", "vph3d", "daysAgo", "engagement", "channelGroup"];
 const CONDITIONAL_METRICS = []; // không còn cột nào ẩn/hiện theo lựa chọn - "Nhóm kênh" giờ hiển thị cố định
 
 function getActiveColumns() {
@@ -605,6 +605,47 @@ function getSortValue(v, field) {
   }
 }
 
+// ---------- Video Short (bị loại khỏi dữ liệu) ----------
+// Cùng quy tắc với scripts/shorts.mjs: thời lượng > 0 và <= 180 giây, hoặc tiêu đề có #short(s).
+const SHORT_MAX_SECONDS = 180;
+function isShortVideo(v) {
+  const sec = parseDurationToSeconds(v.duration);
+  if (sec > 0 && sec <= SHORT_MAX_SECONDS) return true;
+  return /#shorts?\b/i.test(String(v.title || ""));
+}
+
+// ---------- VPH 3N: view/giờ trung bình 3 ngày gần nhất ----------
+// = (view hiện tại - view ở snapshot cách đây ~3 ngày) / số giờ giữa 2 mốc.
+// Video đăng chưa đủ 3 ngày, đang live/sắp phát, hoặc chưa có snapshot cách đây ~3 ngày -> để trống.
+// Mốc so sánh: snapshot gần nhất với "3 ngày trước", lệch tối đa ±24 giờ.
+const VPH3_DAYS = 3;
+const VPH3_TOLERANCE_MS = 24 * 3600000;
+function computeVph3d(videos, meta) {
+  const refMs = meta?.lastUpdated ? Date.parse(meta.lastUpdated) : Date.now();
+  const target = refMs - VPH3_DAYS * 86400000;
+  for (const v of videos) {
+    v.vph3d = null;
+    v.vph3dHours = null;
+    if (isVphExcluded(v)) continue;
+    const pub = Date.parse(v.publishedAt);
+    if (!Number.isFinite(pub) || refMs - pub < VPH3_DAYS * 86400000) continue;
+    let best = null;
+    let bestDiff = Infinity;
+    for (const s of v.snapshots || []) {
+      const diff = Math.abs(s[0] - target);
+      if (diff <= VPH3_TOLERANCE_MS && diff < bestDiff) {
+        best = s;
+        bestDiff = diff;
+      }
+    }
+    if (!best) continue;
+    const hours = (refMs - best[0]) / 3600000;
+    if (hours <= 0) continue;
+    v.vph3d = Math.round(Math.max(0, (v.viewCount || 0) - best[1]) / hours);
+    v.vph3dHours = Math.round(hours * 10) / 10;
+  }
+}
+
 // Mỗi video lưu số sub/ảnh/tên kênh tại lần nó được fetch gần nhất, nên video cũ
 // (ngoài ~50 video mới nhất) có thể mang số sub lỗi thời - cùng 1 kênh ra nhiều
 // số sub khác nhau, làm sai "Nhóm kênh". Lấy thông tin của video MỚI NHẤT mỗi
@@ -635,9 +676,13 @@ async function loadData() {
         fetch(`data/videos-${currentList}.json`, { cache: "no-store" }),
         fetch(`data/meta-${currentList}.json`, { cache: "no-store" }),
       ]);
-      const videos = videosRes.ok ? await videosRes.json() : [];
+      const rawVideos = videosRes.ok ? await videosRes.json() : [];
+      const metaJson = metaRes.ok ? await metaRes.json() : null;
+      // Loại video Short (lớp bảo vệ phía web: dữ liệu cũ chưa được fetch dọn vẫn không hiện Short).
+      const videos = rawVideos.filter((v) => !isShortVideo(v));
       normalizeChannelInfo(videos);
-      cached = { videos, meta: metaRes.ok ? await metaRes.json() : null, missing: !videosRes.ok };
+      computeVph3d(videos, metaJson);
+      cached = { videos, meta: metaJson, missing: !videosRes.ok };
       // Tab chưa có dữ liệu (vừa tạo) thì không cache, lần sau còn thử tải lại.
       if (!cached.missing) dataCache.set(currentList, cached);
     }
@@ -650,7 +695,7 @@ async function loadData() {
     populateChannelFilter();
     if (meta) {
       els.metaChannels.textContent = meta.channelCount ?? "–";
-      els.metaVideos.textContent = meta.videoCount ?? allVideos.length;
+      els.metaVideos.textContent = allVideos.length;
       els.metaUpdated.textContent = meta.lastUpdated ? fmtDateTime(meta.lastUpdated) : "–";
     } else {
       els.metaVideos.textContent = allVideos.length;
