@@ -501,7 +501,20 @@ async function fetchList(listName, rawChannels) {
       );
       console.log(`Found ${videoIds.length} videos`);
 
-      const stats = await getVideoStats(videoIds);
+      // Video đã lưu từ các lần trước nhưng nằm NGOÀI ~50 video mới nhất cũng được
+      // làm mới số liệu (view/like/số bình luận + snapshot cho view 7 ngày, sub kênh).
+      // Chi phí rất nhỏ: videos.list = 1 quota cho mỗi 50 video. Bình luận của các
+      // video cũ này thì KHÔNG lấy lại (xem bên dưới) để không tốn quota.
+      // Lượt chạy full-history đã có đủ mọi video nên không cần bước này.
+      const windowIds = new Set(videoIds);
+      const extraIds = [];
+      if (!useFullHistory) {
+        for (const pv of previousVideos.values()) {
+          if (pv.channelId === channel.channelId && !windowIds.has(pv.videoId)) extraIds.push(pv.videoId);
+        }
+        if (extraIds.length) console.log(`  -> làm mới thêm ${extraIds.length} video cũ ngoài cửa sổ ${MAX_VIDEOS_PER_CHANNEL} video mới nhất`);
+      }
+      const stats = await getVideoStats([...videoIds, ...extraIds]);
       // Thời điểm số liệu view được đọc - dùng làm mốc snapshot (chính xác hơn dùng giờ bắt đầu cả job).
       const statsFetchedAtMs = Date.now();
       const fetchedIds = new Set();
@@ -551,6 +564,12 @@ async function fetchList(listName, rawChannels) {
           channelVideoCount: channel.channelVideoCount,
           ...velocity,
         });
+
+        // Video cũ ngoài cửa sổ: chỉ cập nhật số liệu, giữ nguyên bình luận đã lưu.
+        if (!windowIds.has(v.videoId)) {
+          videoMap.get(v.videoId).commentsFetchedCount = prev ? prev.commentsFetchedCount ?? prev.commentCount : undefined;
+          continue;
+        }
 
         // commentsFetchedCount = commentCount tại lần lấy bình luận THÀNH CÔNG
         // gần nhất. So sánh với số này (không phải commentCount của lần fetch
