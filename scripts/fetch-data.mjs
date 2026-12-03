@@ -72,6 +72,7 @@
 import { readFile, writeFile, mkdir, readdir, unlink } from "fs/promises";
 import path from "path";
 import { CONFIG as VPH_CONFIG, computeVelocity, deriveLiveStatus, pickLiveDetails } from "./velocity.mjs";
+import { isShort } from "./shorts.mjs";
 import { detectVideoLanguage, detectChannelLanguage, resolveVideoLanguage, SUPPORTED as SUPPORTED_LANGS } from "./language.mjs";
 
 const API_KEYS = (process.env.YOUTUBE_API_KEYS || process.env.YOUTUBE_API_KEY || "")
@@ -275,6 +276,8 @@ async function getVideoStats(ids) {
       id: group.join(","),
     });
     for (const v of json.items || []) {
+      // Bỏ hẳn video dạng Short (xem scripts/shorts.mjs): không lưu, không lấy bình luận.
+      if (isShort({ title: v.snippet.title, duration: v.contentDetails.duration })) continue;
       results.push({
         videoId: v.id,
         title: v.snippet.title,
@@ -463,6 +466,16 @@ async function fetchList(listName, rawChannels) {
   //  - A channel that fails entirely this run simply isn't touched - whatever
   //    was already in the map for it (from any earlier run) stays as-is.
   const videoMap = new Map(previousVideos);
+  // Dọn các Short đã lưu từ các lần chạy trước (file bình luận của chúng bị xoá ở
+  // bước dọn comment cuối lượt chạy vì không còn nằm trong danh sách theo dõi).
+  let purgedShorts = 0;
+  for (const [id, pv] of previousVideos) {
+    if (isShort(pv)) {
+      videoMap.delete(id);
+      purgedShorts++;
+    }
+  }
+  if (purgedShorts) console.log(`  -> đã loại ${purgedShorts} video Short khỏi dữ liệu đã lưu`);
   // Cùng 1 kênh có thể bị dán 2 lần dưới 2 dạng khác nhau (link /channel/UC... và
   // @handle). Chỉ fetch kênh đó 1 lần mỗi lượt chạy để không tốn gấp đôi quota.
   const processedChannelIds = new Set();
@@ -510,7 +523,7 @@ async function fetchList(listName, rawChannels) {
       const extraIds = [];
       if (!useFullHistory) {
         for (const pv of previousVideos.values()) {
-          if (pv.channelId === channel.channelId && !windowIds.has(pv.videoId)) extraIds.push(pv.videoId);
+          if (pv.channelId === channel.channelId && !windowIds.has(pv.videoId) && !isShort(pv)) extraIds.push(pv.videoId);
         }
         if (extraIds.length) console.log(`  -> làm mới thêm ${extraIds.length} video cũ ngoài cửa sổ ${MAX_VIDEOS_PER_CHANNEL} video mới nhất`);
       }
