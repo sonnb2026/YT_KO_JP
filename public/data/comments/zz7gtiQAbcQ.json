@@ -2,6 +2,17 @@
   "videoId": "zz7gtiQAbcQ",
   "language": "fr",
   "maxAgeDays": 90,
-  "disabled": true,
-  "comments": []
+  "disabled": false,
+  "comments": [
+    {
+      "id": "UgyHsOozm8IqclAn3F54AaABAg",
+      "author": "@thierryrobin-p6z",
+      "authorImage": "https://yt3.ggpht.com/ZX4Tnm9XyY2MEWSsNsn0TeQk-r2dzQEMH464j-BlGglQ9c5pedWarOH_7yII7zsM5hwn7dpeZA=s48-c-k-c0x00ffffff-no-rj",
+      "text": "je connais bien cette ville je suis Français marié à une femme Vietnamienne depuis plus de 13 ans 🌹🌹🌹🌹🌹🌹💞💞💝💝💑💑🤩🤩🎁🎁🎄🎄",
+      "likeCount": 0,
+      "publishedAt": "2026-12-05T10:04:38Z",
+      "replyCount": 0,
+      "replies": []
+    }
+  ]
 }

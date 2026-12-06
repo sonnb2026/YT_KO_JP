@@ -2,6 +2,17 @@
   "videoId": "btKIvY2py0U",
   "language": "fr",
   "maxAgeDays": 90,
-  "disabled": true,
-  "comments": []
+  "disabled": false,
+  "comments": [
+    {
+      "id": "UgzIhANn1Z2r9ZokpSh4AaABAg",
+      "author": "@DenisDumont-t7y",
+      "authorImage": "https://yt3.ggpht.com/ytc/AIdro_mrjO9OGCV3s4KL5FAO-JkZCuMMdHk-I8doHCLmp6C9osfz_JqGDDAT1lwVBwdRzZ35_w=s48-c-k-c0x00ffffff-no-rj",
+      "text": "Envoie moi un message je suis français",
+      "likeCount": 0,
+      "publishedAt": "2026-12-05T17:48:04Z",
+      "replyCount": 0,
+      "replies": []
+    }
+  ]
 }
