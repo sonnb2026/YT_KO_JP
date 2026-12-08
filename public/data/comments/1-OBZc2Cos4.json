@@ -2,6 +2,17 @@
   "videoId": "1-OBZc2Cos4",
   "language": "fr",
   "maxAgeDays": 90,
-  "disabled": true,
-  "comments": []
+  "disabled": false,
+  "comments": [
+    {
+      "id": "UgyIcqZCvw-okEW9iVp4AaABAg",
+      "author": "@BarthelemyTiemtore-c1n8v",
+      "authorImage": "https://yt3.ggpht.com/S_qTjBsinKIdncAaDup60FOoG7waXRw2W1vbPCI7wDOBgrwwYRLZQ-t0PehzVVyODafRA9XCIw=s48-c-k-c0x00ffffff-no-rj",
+      "text": "Je suis intéressé",
+      "likeCount": 0,
+      "publishedAt": "2026-12-07T13:30:54Z",
+      "replyCount": 0,
+      "replies": []
+    }
+  ]
 }
