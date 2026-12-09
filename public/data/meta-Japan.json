@@ -1,13 +1,13 @@
 {
   "list": "Japan",
-  "lastUpdated": "2026-12-08T07:59:01.492Z",
+  "lastUpdated": "2026-12-09T07:25:34.982Z",
   "channelCount": 10,
   "channelLinesConfigured": 10,
-  "videoCount": 861,
+  "videoCount": 863,
   "languageCounts": {
-    "ja": 861
+    "ja": 863
   },
-  "quotaUnitsUsed": 38,
+  "quotaUnitsUsed": 61,
   "apiKeysConfigured": 2,
   "vph": {
     "minIntervalHours": 6,
