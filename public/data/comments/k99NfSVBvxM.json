@@ -11,8 +11,17 @@
       "text": "J'aime",
       "likeCount": 0,
       "publishedAt": "2026-12-10T01:40:24Z",
-      "replyCount": 0,
-      "replies": []
+      "replyCount": 1,
+      "replies": [
+        {
+          "id": "Ugwi_iG9NpCEjhqNRLF4AaABAg.AeDV_wCcZB_AeEtY_bfCbl",
+          "author": "@VSWorld-z1o",
+          "authorImage": "https://yt3.ggpht.com/NnniacSTR_JlbsFzTJzGokNBu3IyY-pLkKFcxWtykdBqixUZ2QdZgroNiqMuvCx1MwwYX6ar=s48-c-k-c0x00ffffff-no-rj",
+          "text": "Ravi que ce documentaire vous ait plu, qu'est-ce qui vous a le plus marqué dans cette découverte de la Suède ? 👇",
+          "likeCount": 0,
+          "publishedAt": "2026-12-10T14:37:46Z"
+        }
+      ]
     },
     {
       "id": "UgwKDOqQDfizAajkacB4AaABAg",
