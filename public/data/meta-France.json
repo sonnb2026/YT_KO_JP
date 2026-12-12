@@ -1,13 +1,13 @@
 {
   "list": "France",
-  "lastUpdated": "2026-12-11T11:53:36.978Z",
+  "lastUpdated": "2026-12-12T12:05:05.275Z",
   "channelCount": 7,
   "channelLinesConfigured": 7,
-  "videoCount": 883,
+  "videoCount": 889,
   "languageCounts": {
-    "fr": 883
+    "fr": 889
   },
-  "quotaUnitsUsed": 126,
+  "quotaUnitsUsed": 116,
   "apiKeysConfigured": 2,
   "vph": {
     "minIntervalHours": 6,
@@ -17,11 +17,6 @@
   },
   "liveCount": 1,
   "allKeysExhausted": false,
-  "errors": [
-    {
-      "channel": "https://www.youtube.com/channel/UCHZ5THtRzk32ROmId7227KQ",
-      "error": "playlistItems failed: playlistNotFound"
-    }
-  ],
+  "errors": [],
   "replyErrors": []
 }
