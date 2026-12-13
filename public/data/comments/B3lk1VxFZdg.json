@@ -101,8 +101,17 @@
       "text": "C'est encore pire en Virginie occidentale.",
       "likeCount": 0,
       "publishedAt": "2026-11-24T23:10:39Z",
-      "replyCount": 0,
-      "replies": []
+      "replyCount": 1,
+      "replies": [
+        {
+          "id": "Ugy6XIYrMy6l-clg1Rp4AaABAg.AdbbX1g0rcwAeL8okkIEw6",
+          "author": "@MaryAndray",
+          "authorImage": "https://yt3.ggpht.com/oem-6GTg6m1yfyhja-mOJrqfyo4ZR9L0hGBcrKhSxRWfenAx9rIleRoJjnE2lPsS8WNFcGVvNt0=s48-c-k-c0x00ffffff-no-rj",
+          "text": "Ah bon???",
+          "likeCount": 0,
+          "publishedAt": "2026-12-13T00:55:22Z"
+        }
+      ]
     },
     {
       "id": "UgxzSE0O6T4ecghiyA94AaABAg",
