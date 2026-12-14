@@ -2,6 +2,17 @@
   "videoId": "u1ow5-nQqn0",
   "language": "fr",
   "maxAgeDays": 90,
-  "disabled": true,
-  "comments": []
+  "disabled": false,
+  "comments": [
+    {
+      "id": "Ugx5bBGHaXAj2j1bRv94AaABAg",
+      "author": "@hocine-j1l3u",
+      "authorImage": "https://yt3.ggpht.com/ytc/AIdro_lHFyYVjgCkt0fO9GjOFbem6cJKrL5KaQLHJZCKiEcX-NgZ1TatpE_X7zS63kCDg7-2cw=s48-c-k-c0x00ffffff-no-rj",
+      "text": "Comment font pour faire pipi boujour les odeurs",
+      "likeCount": 2,
+      "publishedAt": "2026-12-13T20:49:24Z",
+      "replyCount": 0,
+      "replies": []
+    }
+  ]
 }
