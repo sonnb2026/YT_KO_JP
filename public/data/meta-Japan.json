@@ -1,13 +1,13 @@
 {
   "list": "Japan",
-  "lastUpdated": "2026-12-14T10:24:05.741Z",
-  "channelCount": 10,
-  "channelLinesConfigured": 10,
-  "videoCount": 869,
+  "lastUpdated": "2026-12-15T06:48:28.641Z",
+  "channelCount": 11,
+  "channelLinesConfigured": 12,
+  "videoCount": 873,
   "languageCounts": {
-    "ja": 869
+    "ja": 873
   },
-  "quotaUnitsUsed": 48,
+  "quotaUnitsUsed": 56,
   "apiKeysConfigured": 2,
   "vph": {
     "minIntervalHours": 6,
@@ -21,6 +21,10 @@
     {
       "channel": "https://www.youtube.com/@%E4%B8%96%E7%95%8C%E3%81%AE%E5%86%92%E9%99%BA%E5%AE%B6-f9z/videos",
       "error": "Channel not found for \"https://www.youtube.com/@%E4%B8%96%E7%95%8C%E3%81%AE%E5%86%92%E9%99%BA%E5%AE%B6-f9z/videos\""
+    },
+    {
+      "channel": "https://www.youtube.com/watch?v=hi-ktSZG6Ks",
+      "error": "Channel not found for \"https://www.youtube.com/watch?v=hi-ktSZG6Ks\""
     }
   ],
   "replyErrors": []
