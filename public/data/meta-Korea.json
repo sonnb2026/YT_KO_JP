@@ -1,14 +1,14 @@
 {
   "list": "Korea",
-  "lastUpdated": "2026-12-15T06:48:21.439Z",
+  "lastUpdated": "2026-12-15T16:21:31.004Z",
   "channelCount": 10,
   "channelLinesConfigured": 11,
-  "videoCount": 507,
+  "videoCount": 508,
   "languageCounts": {
-    "ko": 506,
+    "ko": 507,
     "fr": 1
   },
-  "quotaUnitsUsed": 30,
+  "quotaUnitsUsed": 31,
   "apiKeysConfigured": 2,
   "vph": {
     "minIntervalHours": 6,
