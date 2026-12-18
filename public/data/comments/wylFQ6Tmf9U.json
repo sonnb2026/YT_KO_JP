@@ -2,6 +2,17 @@
   "videoId": "wylFQ6Tmf9U",
   "language": "fr",
   "maxAgeDays": 90,
-  "disabled": true,
-  "comments": []
+  "disabled": false,
+  "comments": [
+    {
+      "id": "Ugzmj6YTra_pUptEKEp4AaABAg",
+      "author": "@GilbertFalgas",
+      "authorImage": "https://yt3.ggpht.com/ObMsMHacXCT3RMa-bpZ20dr0sJiyenr3ECi5zmhFC3jFlllEVTA2oHYbRd2ZjqlTu1_VKQ7B=s48-c-k-c0x00ffffff-no-rj",
+      "text": "Le chiffre 1",
+      "likeCount": 0,
+      "publishedAt": "2026-12-17T14:37:34Z",
+      "replyCount": 0,
+      "replies": []
+    }
+  ]
 }
