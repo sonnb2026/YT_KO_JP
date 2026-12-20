@@ -3,5 +3,16 @@
   "language": "fr",
   "maxAgeDays": 90,
   "disabled": false,
-  "comments": []
+  "comments": [
+    {
+      "id": "UgyMuhgrq84DtHnGjHp4AaABAg",
+      "author": "@ChristianMupey",
+      "authorImage": "https://yt3.ggpht.com/ytc/AIdro_mIwmOWixO3beIzPS1KrkOcL7bCtFf4JjSrxK3XBh3w8AGlMUaGWuQGy0UKisQHftHW9Q=s48-c-k-c0x00ffffff-no-rj",
+      "text": "Chacun a sa commentaire les autres disent a chili la vie est moin cher comme en France",
+      "likeCount": 0,
+      "publishedAt": "2026-12-19T18:29:26Z",
+      "replyCount": 0,
+      "replies": []
+    }
+  ]
 }
