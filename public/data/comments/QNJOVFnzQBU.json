@@ -2,6 +2,47 @@
   "videoId": "QNJOVFnzQBU",
   "language": "fr",
   "maxAgeDays": 90,
-  "disabled": true,
-  "comments": []
+  "disabled": false,
+  "comments": [
+    {
+      "id": "UgznErr9xzf0VGYigTZ4AaABAg",
+      "author": "@peugeot205-Essence",
+      "authorImage": "https://yt3.ggpht.com/ytc/AIdro_nOWe4S6b29fbPkg93PDibrKRQTYWczUyLo_mKEpzpASZp98SZsf1etvnv92v_B6OhtLA=s48-c-k-c0x00ffffff-no-rj",
+      "text": "",
+      "likeCount": 0,
+      "publishedAt": "2026-12-20T22:51:03Z",
+      "replyCount": 0,
+      "replies": []
+    },
+    {
+      "id": "UgwIlYCcxgPOAve3yVx4AaABAg",
+      "author": "@jean-mariemantelle7011",
+      "authorImage": "https://yt3.ggpht.com/ytc/AIdro_m4ErkcXAsI9tjhMeYiXl6VVjFX8MKziJxoLnZOKIYKrg=s48-c-k-c0x00ffffff-no-rj",
+      "text": "ce n's pas lz question primaimair ! c'est simplement l'intelligence de le vie dans ce pays ! et c'est intelligent !",
+      "likeCount": 0,
+      "publishedAt": "2026-12-20T17:30:32Z",
+      "replyCount": 0,
+      "replies": []
+    },
+    {
+      "id": "UgzyGxLzOH8eBQkD48R4AaABAg",
+      "author": "@laulanphilippe8703",
+      "authorImage": "https://yt3.ggpht.com/ytc/AIdro_ldX4AJbdzfZQ2G03y612mQw0Oxutu9IAzOQwJ5VNE=s48-c-k-c0x00ffffff-no-rj",
+      "text": "Il ne doivent pas changer leur coutume c'est important...",
+      "likeCount": 0,
+      "publishedAt": "2026-12-20T16:01:12Z",
+      "replyCount": 0,
+      "replies": []
+    },
+    {
+      "id": "UgycuwOeJVHoxt9y1ml4AaABAg",
+      "author": "@DjedoroumLouis-p4t",
+      "authorImage": "https://yt3.ggpht.com/ytc/AIdro_nsY7Wz66Qkthpw8X7S-QjH6rLsZ8W4MCt8yLMHraVlOilDEr_euLO-DWFfReOv4gst5w=s48-c-k-c0x00ffffff-no-rj",
+      "text": "1",
+      "likeCount": 1,
+      "publishedAt": "2026-12-20T13:12:54Z",
+      "replyCount": 0,
+      "replies": []
+    }
+  ]
 }
