@@ -2,6 +2,17 @@
   "videoId": "hupRqJewESQ",
   "language": "fr",
   "maxAgeDays": 90,
-  "disabled": true,
-  "comments": []
+  "disabled": false,
+  "comments": [
+    {
+      "id": "UgxlAFMsH8QL5__pUth4AaABAg",
+      "author": "@ComptabiliteGenerale-h1u",
+      "authorImage": "https://yt3.ggpht.com/Rtj982R-pJgRXcqADYktRGplbs8oBdQaKfUh2aTEDRdfCdZYENWr4SGfTgv_WHt3sxIVIm17=s48-c-k-c0x00ffffff-no-rj",
+      "text": "Un très beau pays qui mérite d'être visité 😍😍😍",
+      "likeCount": 0,
+      "publishedAt": "2026-12-22T14:26:15Z",
+      "replyCount": 0,
+      "replies": []
+    }
+  ]
 }

@@ -2,6 +2,17 @@
   "videoId": "If3VOcIThyE",
   "language": "fr",
   "maxAgeDays": 90,
-  "disabled": true,
-  "comments": []
+  "disabled": false,
+  "comments": [
+    {
+      "id": "UgwMlJ_o0odzF7r8UUh4AaABAg",
+      "author": "@SambaThiam-j6g",
+      "authorImage": "https://yt3.ggpht.com/ytc/AIdro_mhpdt52gf-ewuMICMSpf58jqqKXetktX-rAgmJkXZktJrVu4vDkBYngfAtIfmb6uJy3w=s48-c-k-c0x00ffffff-no-rj",
+      "text": "2",
+      "likeCount": 0,
+      "publishedAt": "2026-12-22T14:52:43Z",
+      "replyCount": 0,
+      "replies": []
+    }
+  ]
 }
