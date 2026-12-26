@@ -1,13 +1,13 @@
 {
   "list": "France",
-  "lastUpdated": "2026-12-25T02:52:15.837Z",
+  "lastUpdated": "2026-12-26T02:43:24.859Z",
   "channelCount": 7,
   "channelLinesConfigured": 7,
-  "videoCount": 931,
+  "videoCount": 933,
   "languageCounts": {
-    "fr": 931
+    "fr": 933
   },
-  "quotaUnitsUsed": 55,
+  "quotaUnitsUsed": 107,
   "apiKeysConfigured": 2,
   "vph": {
     "minIntervalHours": 6,

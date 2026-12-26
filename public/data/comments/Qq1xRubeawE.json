@@ -3,5 +3,16 @@
   "language": "ko",
   "maxAgeDays": 90,
   "disabled": false,
-  "comments": []
+  "comments": [
+    {
+      "id": "UgyH00YoXZMRa1ghxpd4AaABAg",
+      "author": "@나중에볼동영상대창",
+      "authorImage": "https://yt3.ggpht.com/ytc/AIdro_m0_tWLBHEoYby426DxX7ts7goe2U2TJEx_sWM99kk=s48-c-k-c0x00ffffff-no-rj",
+      "text": "여기는 대한민국 광주",
+      "likeCount": 0,
+      "publishedAt": "2026-12-25T07:53:15Z",
+      "replyCount": 0,
+      "replies": []
+    }
+  ]
 }
