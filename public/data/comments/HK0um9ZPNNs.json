@@ -3,5 +3,26 @@
   "language": "fr",
   "maxAgeDays": 90,
   "disabled": false,
-  "comments": []
+  "comments": [
+    {
+      "id": "UgxXYG7Nhj6CRTltcNp4AaABAg",
+      "author": "@MoussaZongo-i5k",
+      "authorImage": "https://yt3.ggpht.com/ytc/AIdro_m5evfCF_YxC_lDCZai6PdDPi8RLB_PVhrL3a1ARTLFBM2x9-KClsWFWW2FfUzwIrVBkQ=s48-c-k-c0x00ffffff-no-rj",
+      "text": "Je vous suis depuis le Burkina Faso Merci infiniment pour vos informations !",
+      "likeCount": 0,
+      "publishedAt": "2026-12-28T17:28:38Z",
+      "replyCount": 0,
+      "replies": []
+    },
+    {
+      "id": "UgyWyTEaGY70cHmJ7rp4AaABAg",
+      "author": "@DaveGnai",
+      "authorImage": "https://yt3.ggpht.com/ytc/AIdro_mrjO9OGCV3s4KL5FAO-JkZCuMMdHk-I8doHCLmp6C9osfz_JqGDDAT1lwVBwdRzZ35_w=s48-c-k-c0x00ffffff-no-rj",
+      "text": "Je regarde depuis la kanaky nouvelles Calédonie",
+      "likeCount": 0,
+      "publishedAt": "2026-12-28T11:41:04Z",
+      "replyCount": 0,
+      "replies": []
+    }
+  ]
 }
