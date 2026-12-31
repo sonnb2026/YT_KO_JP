@@ -2,6 +2,17 @@
   "videoId": "GJtJqwWSZP4",
   "language": "fr",
   "maxAgeDays": 90,
-  "disabled": true,
-  "comments": []
+  "disabled": false,
+  "comments": [
+    {
+      "id": "UgzifS88FiU6-1O8RaF4AaABAg",
+      "author": "@JaynoolDilmohamed",
+      "authorImage": "https://yt3.ggpht.com/cCtyE2Y5MZbZrQlDNFi5aLsicOdnL-OzvD7g8010VuW81jEgeGU8CEfkZdKA5XgVBV3uPdGKMA=s48-c-k-c0x00ffffff-no-rj",
+      "text": "De l' ile Maurice",
+      "likeCount": 0,
+      "publishedAt": "2026-12-30T17:00:10Z",
+      "replyCount": 0,
+      "replies": []
+    }
+  ]
 }
