@@ -21,8 +21,17 @@
       "text": "Propagande Américaine",
       "likeCount": 0,
       "publishedAt": "2027-01-01T00:20:33Z",
-      "replyCount": 0,
-      "replies": []
+      "replyCount": 1,
+      "replies": [
+        {
+          "id": "Ugx7VMqHWGRa4wDcXJV4AaABAg.Af6-wPFr7qEAf7nwoksjQf",
+          "author": "@viesdailleurs",
+          "authorImage": "https://yt3.ggpht.com/cSZ8MzaJPHF0o1OisIBx7HUf_qO28fDqit6pJqBMTeG04j4EP33ZlgOXS01Fpqd1EO087CfRPg=s48-c-k-c0x00ffffff-no-rj",
+          "text": "Pourquoi dites-vous cela ?",
+          "likeCount": 0,
+          "publishedAt": "2027-01-01T17:05:30Z"
+        }
+      ]
     },
     {
       "id": "Ugzp7AYnry7WVwsogz14AaABAg",
@@ -69,7 +78,7 @@
       "author": "@TravelTherapy022",
       "authorImage": "https://yt3.ggpht.com/--cDJZblTFavZ3cFSHiWIPtLI2g0c3x73UXC4Vxe6IragMq7-DbPpG8m5bTEQIKkQk7UzAfdfg=s48-c-k-c0x00ffffff-no-rj",
       "text": "l'image c Medellin downtown c pas Venezuela",
-      "likeCount": 2,
+      "likeCount": 4,
       "publishedAt": "2026-12-16T19:51:28Z",
       "replyCount": 0,
       "replies": []
